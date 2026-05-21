@@ -1,16 +1,27 @@
-import legacy from '@vitejs/plugin-legacy'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    legacy()
-  ],
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/setupTests.ts',
-  }
-})
+    VitePWA({
+      registerType: 'autoUpdate',
+      devOptions: {
+        enabled: true // Esto permite probar la PWA incluso mientras desarrollas
+      },
+      manifest: {
+        name: 'Estimador de Consumo',
+        short_name: 'Watts',
+        theme_color: '#ffffff',
+        icons: [
+          {
+            src: 'pwa-512x512.png',
+            sizes: '512x512',
+            type: 'image/png'
+          }
+        ]
+      }
+    })
+  ]
+});

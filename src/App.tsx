@@ -1,7 +1,7 @@
 import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-
+import PWABadge from './components/PWABadge';
 import EstimatorPage from './features/estimator/pages/EstimatorPage';
 
 /* Core CSS required for Ionic components to work properly */
@@ -27,6 +27,7 @@ setupIonicReact();
 
 const App: React.FC = () => (
   <IonApp>
+    <PWABadge />
     <IonReactRouter>
       <IonRouterOutlet>
         <Route exact path="/estimator" component={EstimatorPage} />
